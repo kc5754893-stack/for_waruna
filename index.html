@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Questions For You ❤️</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+.question{
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.option{
+    display:block;
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    background:#ff4d6d;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.option:hover{
+    background:#ff2f56;
+}
+
+#result{
+    display:none;
+}
+
+textarea{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.finalBtn{
+    background:#28a745;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ Special Questions ❤️</h1>
+
+<div id="quiz">
+
+<div class="question" id="question"></div>
+
+<div id="answers"></div>
+
+</div>
+
+<div id="result">
+<h1>💖 Thank You 💖</h1>
+
+<p>You finished all the questions!</p>
+
+<h2>🥰 Final Question 🥰</h2>
+
+<p>Will you be my boyfriend?</p>
+
+<button class="option finalBtn" onclick="answerYes()">YES ❤️</button>
+<button class="option" onclick="answerNo()">Maybe 😳</button>
+
+<div id="finalMessage"></div>
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"Do you like me? 😊",
+options:["Yes ❤️","Of Course ❤️","Maybe 😳"]
+},
+
+{
+question:"What do you like most about me?",
+options:["Smile 😊","Personality ❤️","Everything 💖"]
+},
+
+{
+question:"Which food do you think is my favorite?",
+options:["Pizza 🍕","Burger 🍔","Sushi 🍣"]
+},
+
+{
+question:"Would you like to go out with me?",
+options:["Yes ❤️","Definitely ❤️","Let's Do It 😍"]
+},
+
+{
+question:"Where should we go together?",
+options:["Park 🌳","Restaurant 🍽️","Movie 🎬"]
+},
+
+{
+question:"What is my cutest feature?",
+options:["Eyes 👀","Smile 😊","Everything ❤️"]
+},
+
+{
+question:"How much do you miss me?",
+options:["A Little 😊","A Lot ❤️","Every Second 💖"]
+},
+
+{
+question:"What's our perfect date?",
+options:["Dinner 🍽️","Movie 🎬","Beach 🌊"]
+},
+
+{
+question:"Do I make you happy?",
+options:["Yes ❤️","Very Much ❤️","Always 💖"]
+},
+
+{
+question:"Would you hold my hand?",
+options:["Yes ❤️","Of Course ❤️","Forever 💖"]
+},
+
+{
+question:"Would you travel with me?",
+options:["Yes ✈️","Anywhere ❤️","Always 💖"]
+},
+
+{
+question:"Can I have your hoodie? 😆",
+options:["Yes 😂","Maybe 🤣","Of Course ❤️"]
+},
+
+{
+question:"Do you think we look cute together?",
+options:["Yes ❤️","Very Cute 💖","Perfect 😍"]
+},
+
+{
+question:"Would you surprise me with flowers?",
+options:["Yes 🌹","Definitely 🌹","Of Course ❤️"]
+},
+
+{
+question:"Will you always remember me?",
+options:["Yes ❤️","Forever 💖","Always 🥰"]
+}
+
+];
+
+let currentQuestion = 0;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+
+function showQuestion(){
+
+questionEl.innerText = questions[currentQuestion].question;
+
+answersEl.innerHTML = "";
+
+questions[currentQuestion].options.forEach(option=>{
+
+const btn = document.createElement("button");
+
+btn.innerText = option;
+
+btn.classList.add("option");
+
+btn.onclick = nextQuestion;
+
+answersEl.appendChild(btn);
+
+});
+
+}
+
+function nextQuestion(){
+
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+
+showQuestion();
+
+}else{
+
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+
+}
+
+}
+
+function answerYes(){
+
+document.getElementById("finalMessage").innerHTML=
+"<h2 style='color:#ff4d6d'>YAYYYY ❤️🥰❤️<br>I'm so happy! 💖</h2>";
+
+}
+
+function answerNo(){
+
+document.getElementById("finalMessage").innerHTML=
+"<h2 style='color:#ff4d6d'>That's okay 😊❤️<br>Thank you for answering all my questions!</h2>";
+
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
